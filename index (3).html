@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Location de petit(e) ami(e)</title>
+    <style>
+        body {
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat fixed;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            position: relative;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(255,255,255,0.7); /* voile blanc pour la lisibilité */
+            z-index: -1;
+            pointer-events: none;
+        }
+        .header {
+            text-align: center;
+            padding: 30px 10px 10px 10px;
+        }
+        .header h1 {
+            color: #ff4e50;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #444;
+            font-size: 1.1em;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+            margin: 30px auto 0 auto;
+            max-width: 900px;
+        }
+        .card {
+            background: rgba(255,255,255,0.92);
+            border-radius: 18px;
+            box-shadow: 0 4px 16px #0001;
+            padding: 18px 16px 14px 16px;
+            text-align: center;
+            width: 180px;
+            transition: transform 0.15s;
+        }
+        .card:hover {
+            transform: translateY(-8px) scale(1.04);
+            box-shadow: 0 8px 24px #0002;
+        }
+        .card img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            border: 3px solid #f9d423;
+        }
+        .card .name {
+            font-weight: bold;
+            color: #ff4e50;
+            margin-bottom: 4px;
+        }
+        .card .desc {
+            font-size: 0.97em;
+            color: #444;
+            margin-bottom: 10px;
+        }
+        .card .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, #ff4e50 0%, #f9d423 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 18px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .card .btn:hover {
+            background: linear-gradient(90deg, #f9d423 0%, #ff4e50 100%);
+        }
+        @media (max-width: 700px) {
+            .gallery {
+                gap: 18px;
+            }
+            .card {
+                width: 44vw;
+                min-width: 150px;
+                max-width: 200px;
+            }
+        }
+        @media (max-width: 500px) {
+            .gallery {
+                flex-direction: column;
+                align-items: center;
+            }
+            .card {
+                width: 90vw;
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Bienvenue sur LoveRent 💖</h1>
+        <p>Choisis ton/ta partenaire à louer pour une sortie, un événement ou juste pour t’amuser !</p>
+    </div>
+    <div class="gallery">
+        <!-- Fille 1 -->
+        <div class="card">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Fille 1">
+            <div class="name">Sophie</div>
+            <div class="desc">Souriante, aime les balades et les films romantiques.</div>
+            <a href="reservation.html?profil=Sophie" class="btn">Louer</a>
+        </div>
+        <!-- Fille 2 -->
+        <div class="card">
+            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Fille 2">
+            <div class="name">Amina</div>
+            <div class="desc">Passionnée de danse, toujours de bonne humeur.</div>
+            <a href="reservation.html?profil=Amina" class="btn">Louer</a> 
+        </div>
+        <!-- Garçon 1 -->
+        <!-- Garçon 1 -->
+<div class="card">
+    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Garçon 1">
+    <div class="name">Lucas</div>
+    <div class="desc">Sportif, drôle et adore les soirées pizza.</div>
+    <a href="reservation.html?profil=Lucas" class="btn">Louer</a>
+</div>
+<!-- Garçon 2 -->
+<div class="card">
+    <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="Garçon 2">
+    <div class="name">Yann</div>
+    <div class="desc">Musicien, aime voyager et discuter de tout.</div>
+    <a href="reservation.html?profil=Yann" class="btn">Louer</a>
+</div>
+        <!-- Ajoute d'autres profils si tu veux -->
+    </div>
+    
+</body>
+</html>
