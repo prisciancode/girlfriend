@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation - Location de petit(e) ami(e)</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #f9d423 0%, #ff4e50 100%);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 400px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 4px 24px #0002;
+            padding: 32px 24px 24px 24px;
+            text-align: center;
+        }
+        h1 {
+            color: #ff4e50;
+            margin-bottom: 10px;
+        }
+        .profil-img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #f9d423;
+            margin-bottom: 10px;
+        }
+        label {
+            display: block;
+            margin-top: 16px;
+            margin-bottom: 4px;
+            color: #444;
+            font-weight: 500;
+            text-align: left;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ffd6a0;
+            margin-bottom: 8px;
+            font-size: 1em;
+            background: #fffbe7;
+        }
+        .btn {
+            width: 100%;
+            background: linear-gradient(90deg, #ff4e50 0%, #f9d423 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background: linear-gradient(90deg, #f9d423 0%, #ff4e50 100%);
+        }
+        .back-link {
+            display: block;
+            margin-top: 18px;
+            color: #ff4e50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+    <script>
+        // Récupère le nom du profil dans l'URL
+        window.onload = function() {
+            const params = new URLSearchParams(window.location.search);
+            const profil = params.get('profil');
+            if(profil) {
+                document.getElementById('profilName').textContent = profil;
+                // Optionnel : affiche une image selon le profil
+                const images = {
+                    "Sophie": "https://randomuser.me/api/portraits/women/44.jpg",
+                    "Amina": "https://randomuser.me/api/portraits/women/65.jpg",
+                    "Lucas": "https://randomuser.me/api/portraits/men/32.jpg",
+                    "Yann": "https://randomuser.me/api/portraits/men/76.jpg"
+                };
+                if(images[profil]) {
+                    document.getElementById('profilImg').src = images[profil];
+                    document.getElementById('profilImg').alt = profil;
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Réservation</h1>
+        <img id="profilImg" class="profil-img" src="https://randomuser.me/api/portraits/lego/1.jpg" alt="Profil">
+        <h2 id="profilName">Profil</h2>
+        <form onsubmit="alert('Réservation envoyée ! Nous vous contacterons bientôt.'); return false;">
+            <label for="date">Jour de l'évenement</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="heure">Heure</label>
+            <input type="time" id="heure" name="heure" required>
+
+            <label for="lieu">Lieu de rendez-vous</label>
+            <input type="text" id="lieu" name="lieu" placeholder="Ex: Café, parc..." required>
+
+            <label for="paiement">Moyen de paiement</label>
+            <select id="paiement" name="paiement" required>
+                <option value="">-- Choisissez --</option>
+                <option value="mobile">Airtel Money</option>
+                <option value="carte">Orange Money</option>
+                <option value="paypal">M-pesa</option>
+                <option value="espece">Carte bancaire</option>
+            </select>
+
+            <button type="submit" class="btn">Valider la réservation</button>
+        </form>
+        <a href="accueil.html" class="back-link">&larr; Retour à l'accueil</a>
+        
+    </div>
+</body>
